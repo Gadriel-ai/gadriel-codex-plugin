@@ -15,7 +15,7 @@
 # deleted, never run.
 set -eu
 
-GADRIEL_VERSION=1.7.0
+GADRIEL_VERSION=1.9.0
 
 die() {
   printf 'gadriel plugin: %s\n' "$*" >&2
@@ -55,10 +55,10 @@ case $(uname -m) in
   *) die "no prebuilt gadriel for $(uname -m); install it (npm install -g gadriel) or set GADRIEL_BIN" ;;
 esac
 case $os-$cpu in
-  darwin-arm64) sha512=a24831b4c1b81b6bc4c8fb57d6ffc8d40e96542a75a73ee662ec37f0d3ea6ff42fe46b4ae95e19964d2fae9735c9fcabb260f131a7118eb8fa132ea1f3884c6d ;;
-  darwin-x64) sha512=0af357f1f1eaceb7599cbd54bfe78324913ece8febf4a53254b67d353dcc859a25130890ce9c59b069e09b687497e365d384f032c1f131a450cbeeb886b58c3e ;;
-  linux-x64) sha512=b93c363876da282fd71942647f5c19b2f1a38541d359fff0b3f79e79267e3ff812edc1ff7fef31b33e86e8fe3958ed7fa18124c583bd70d84844c6494ba58f38 ;;
-  linux-arm64) sha512=ce54f666c46ec1761765ca3be51759daf11eaa4a84e6905bc66f1da2ad548b6017a96e3eaf714641b6eaf3564e183521efa79a381df2e7147a12e32adf82a9d1 ;;
+  darwin-arm64) sha512=ede4751b51a0360a00358e64d1207631e25dfe2159c7ef960558262d755dead800cefe746b5172de0c2cb2f3ed7a0042d3f25b1a8cd6d8e2dabbfae5812f199b ;;
+  darwin-x64) sha512=93cc6fd34734f8a49d9b55730f06d936679cc484d52ce5773ad2e1b9bc85e78d73680194bc96778cabbcb81c81075f397f059a8ada52e50de9f4bcdb6e7eac67 ;;
+  linux-x64) sha512=c5ac722f05227691ed5420c4aaf5c6f47bad8bf072b11095732ea598025c05c43a41dc77a290992c3dba20a073bf651dc29fb5557a391f877ac49fdeb615a841 ;;
+  linux-arm64) sha512=3a32ad4c2b3e965a0397e650e5cebc9a21209b82f1a5b7412eb483a1e3c10140393ef8cbb33857c087ecc8bd2f907f4a873720ab7b0b45339b51341ad1943bb2 ;;
 esac
 
 dir=${GADRIEL_PLUGIN_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/gadriel-claude-plugin}/$GADRIEL_VERSION/$os-$cpu
